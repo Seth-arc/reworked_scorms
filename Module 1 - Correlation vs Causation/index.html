@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correlation vs Causation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="mobile/cvsc_banner.svg" as="image">
+    <link rel="preload" href="mobile/5Z0aWsAYAkF_DX752_DY752_CX591_CY591.png" as="image">
+</head>
+<body>
+    <div id="presentation-container">
+        <!-- Header -->
+        <header class="presentation-header">
+            <div class="banner">
+                <img src="mobile/cvsc_banner.svg" alt="Correlation vs. Causation Banner" class="header-banner">
+            </div>
+        </header>
+
+        <!-- Main Presentation Area -->
+        <main class="presentation-main">
+            <div id="slide-container" class="slide-container">
+                <!-- Pre-rendered slide 1 for instant display -->
+                <div class="slide active">
+                    <div class="slide-content center">
+                        <img src="mobile/5Z0aWsAYAkF_DX752_DY752_CX591_CY591.png" alt="Advanced Statistical Concepts" style="width: 300px; height: 300px; margin-bottom: 30px;">
+                        <h1>Correlation vs. Causation</h1>
+                        <p class="subtitle">Understanding the difference between statistical relationships</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Controls -->
+            <nav class="presentation-nav">
+                <div class="nav-top">
+                    <div class="nav-left">
+                        <button id="prev-btn" class="nav-btn" disabled>
+                            <span>❮</span> Previous
+                        </button>
+                    </div>
+                    
+                    <div class="nav-center">
+                                            <div class="slide-progress">
+                        <span id="current-slide">1</span> of <span id="total-slides">14</span>
+                    </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <div class="audio-controls" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px;">
+                            <button id="play-pause-btn" class="audio-btn" style="background: #026447; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer;">
+                                ▶ Play
+                            </button>
+                            <div class="volume-control" style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 12px; color: #666;">Volume:</span>
+                                <input type="range" id="volume-slider" min="0" max="100" value="70" style="width: 60px; height: 20px;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                                <div class="nav-right">
+                <button id="next-btn" class="nav-btn">
+                    Next <span>❯</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+        </main>
+
+        <!-- Hidden Audio Element for Functionality -->
+        <audio id="slide-audio" preload="metadata" style="display: none;"></audio>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel hidden">
+            <div class="settings-content">
+                <h3>Settings</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="auto-advance" checked>
+                        Auto-advance slides
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="show-captions">
+                        Show captions
+                    </label>
+                </div>
+                <button id="close-settings" class="btn-secondary">Close</button>
+            </div>
+        </div>
+
+        <!-- Quiz Modal -->
+        <div id="quiz-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="quiz-title">Quiz Question</h3>
+                    <button id="close-quiz" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="quiz-content"></div>
+                    <div class="quiz-actions">
+                        <button id="submit-quiz" class="btn-primary">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="presentation.js"></script>
+</body>
+</html>
