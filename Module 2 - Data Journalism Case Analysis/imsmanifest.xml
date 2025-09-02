@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="CSA_DataJournalism_001" version="1.0" 
+          xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+          xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+          xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3"
+          xmlns:imsss="http://www.imsglobal.org/xsd/imsss"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd
+                              http://www.adlnet.org/xsd/adlseq_v1p3 adlseq_v1p3.xsd
+                              http://www.adlnet.org/xsd/adlnav_v1p3 adlnav_v1p3.xsd
+                              http://www.imsglobal.org/xsd/imsss imsss_v1p0.xsd">
+  
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 4th Edition</schemaversion>
+  </metadata>
+  
+  <organizations default="case_study_analysis_org">
+    <organization identifier="case_study_analysis_org">
+      <title>Case Study Analysis - Data Journalism in Action</title>
+      <item identifier="item_1" identifierref="resource_1">
+        <title>Case Study Analysis - Data Journalism in Action</title>
+        <adlcp:timeLimitAction>continue,no message</adlcp:timeLimitAction>
+        <adlcp:dataFromLMS>Case Study Analysis</adlcp:dataFromLMS>
+        <adlcp:completionThreshold>1.0</adlcp:completionThreshold>
+      </item>
+    </organization>
+  </organizations>
+  
+  <resources>
+    <resource identifier="resource_1" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="styles.css"/>
+      <file href="presentation.js"/>
+      <file href="slides-data.js"/>
+      <file href="assets/djcs_banner.svg"/>
+      <file href="assets/data _journalism.png"/>
+      <file href="assets/nyt-logo.png"/>
+      <file href="assets/guardian-logo.png"/>
+      <file href="assets/scmp-logo.png"/>
+      <file href="assets/pudding-logo.jpg"/>
+    </resource>
+  </resources>
+  
+</manifest>

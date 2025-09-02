@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Media Integration in Data Journalism - Forms and Uses</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="assets/midj_banner.svg" as="image">
+    <link rel="preload" href="assets/media_integration_title_image.png" as="image">
+    <link rel="preload" href="assets/video.png" as="image">
+    <link rel="preload" href="assets/audio_podcasts.png" as="image">
+    <link rel="preload" href="assets/interactive_graphics.png" as="image">
+    <link rel="preload" href="assets/infographics.png" as="image">
+    <link rel="preload" href="assets/vr_xr.png" as="image">
+    <link rel="preload" href="assets/planet_money.jpg" as="image">
+</head>
+<body>
+    <div id="presentation-container">
+        <!-- Header -->
+        <header class="presentation-header">
+            <div class="banner">
+                <img src="assets/midj_banner.svg" alt="Media Integration - Forms and Uses in Data Journalism" class="header-banner">
+            </div>
+        </header>
+
+        <!-- Main Presentation Area -->
+        <main class="presentation-main">
+            <div id="slide-container" class="slide-container">
+                <!-- Pre-rendered slide 1 for instant display -->
+                <div class="slide active">
+                    <div class="slide-content center">
+                        <img src="assets/media_integration_title_image.png" alt="Media Integration in Data Journalism" class="title-image">
+                        <h1>Media Integration</h1>
+                        <p class="subtitle">Forms and Uses in Data Journalism</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Controls -->
+            <nav class="presentation-nav">
+                <div class="nav-top">
+                    <div class="nav-left">
+                        <button id="prev-btn" class="nav-btn" disabled>
+                            <span>❮</span> Previous
+                        </button>
+                    </div>
+                    
+                    <div class="nav-center">
+                        <div class="slide-progress">
+                            <span id="current-slide">1</span> of <span id="total-slides">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <div class="audio-controls" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px;">
+                            <button id="play-pause-btn" class="audio-btn" style="background: #026447; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer;">
+                                ▶ Play
+                            </button>
+                            <div class="volume-control" style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 12px; color: #666;">Volume:</span>
+                                <input type="range" id="volume-slider" min="0" max="100" value="70" style="width: 60px; height: 20px;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-right">
+                        <button id="next-btn" class="nav-btn">
+                            Next <span>❯</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </main>
+
+        <!-- Hidden Audio Element for Functionality -->
+        <audio id="slide-audio" preload="metadata" style="display: none;" controls>
+            <source id="audio-source-mp3" type="audio/mpeg">
+            <source id="audio-source-ogg" type="audio/ogg">
+            <source id="audio-source-wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel hidden">
+            <div class="settings-content">
+                <h3>Settings</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="auto-advance" checked>
+                        Auto-advance slides
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="show-captions">
+                        Show captions
+                    </label>
+                </div>
+                <button id="close-settings" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="slides-data.js"></script>
+    <script src="presentation.js"></script>
+</body>
+</html>

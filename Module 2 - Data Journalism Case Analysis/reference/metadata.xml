@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lom xmlns="http://ltsc.ieee.org/xsd/LOM" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ltsc.ieee.org/xsd/LOM lomLoose.xsd">
+  <general>
+    <identifier>
+      <entry>IMBD_2025</entry>
+    </identifier>
+    <title>
+      <string language="en">Identifying and Mitigating Bias in Data</string>
+    </title>
+    <language>en</language>
+    <description>
+      <string language="en">A practical guide for data journalists, policy makers, and civil society advocates working in development finance to identify and challenge bias in aid effectiveness data, project reporting, and institutional metrics.</string>
+    </description>
+    <keyword>
+      <string language="en">data bias</string>
+    </keyword>
+    <keyword>
+      <string language="en">development finance</string>
+    </keyword>
+    <keyword>
+      <string language="en">aid effectiveness</string>
+    </keyword>
+    <keyword>
+      <string language="en">investigative journalism</string>
+    </keyword>
+    <keyword>
+      <string language="en">civil society</string>
+    </keyword>
+    <keyword>
+      <string language="en">advocacy</string>
+    </keyword>
+    <keyword>
+      <string language="en">ethics</string>
+    </keyword>
+    <keyword>
+      <string language="en">statistics</string>
+    </keyword>
+  </general>
+  <lifeCycle>
+    <version>
+      <string language="en">1.0</string>
+    </version>
+    <status>
+      <source>LOMv1.0</source>
+      <value>final</value>
+    </status>
+  </lifeCycle>
+  <metaMetadata>
+    <identifier>
+      <entry>IMBD_META_2025</entry>
+    </identifier>
+    <metadataSchema>LOMv1.0</metadataSchema>
+    <language>en</language>
+  </metaMetadata>
+  <technical>
+    <format>text/html</format>
+    <size>1024000</size>
+    <location>index_lms.html</location>
+    <requirement>
+      <orComposite>
+        <type>
+          <source>LOMv1.0</source>
+          <value>browser</value>
+        </type>
+        <name>
+          <source>LOMv1.0</source>
+          <value>any</value>
+        </name>
+        <minimumVersion>1.0</minimumVersion>
+      </orComposite>
+    </requirement>
+  </technical>
+  <educational>
+    <interactivityType>
+      <source>LOMv1.0</source>
+      <value>mixed</value>
+    </interactivityType>
+    <learningResourceType>
+      <source>LOMv1.0</source>
+      <value>exercise</value>
+    </learningResourceType>
+    <interactivityLevel>
+      <source>LOMv1.0</source>
+      <value>medium</value>
+    </interactivityLevel>
+    <intendedEndUserRole>
+      <source>LOMv1.0</source>
+      <value>learner</value>
+    </intendedEndUserRole>
+    <context>
+      <source>LOMv1.0</source>
+      <value>training</value>
+    </context>
+    <typicalAgeRange>
+      <string language="en">18+</string>
+    </typicalAgeRange>
+    <difficulty>
+      <source>LOMv1.0</source>
+      <value>medium</value>
+    </difficulty>
+    <typicalLearningTime>
+      <duration>PT45M</duration>
+    </typicalLearningTime>
+    <description>
+      <string language="en">Learn to identify various types of data bias, understand detection techniques, and implement effective mitigation strategies for ethical data science practices.</string>
+    </description>
+    <language>en</language>
+  </educational>
+  <rights>
+    <cost>
+      <source>LOMv1.0</source>
+      <value>no</value>
+    </cost>
+    <copyrightAndOtherRestrictions>
+      <source>LOMv1.0</source>
+      <value>yes</value>
+    </copyrightAndOtherRestrictions>
+    <description>
+      <string language="en">Copyright © 2025 William &amp; Mary. All rights reserved. Educational use permitted.</string>
+    </description>
+  </rights>
+</lom>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCORMS Learning Modules - Navigation Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 40px 30px;
+        }
+
+        .module-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+        }
+
+        .module-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .module-section h2:before {
+            content: "📚";
+            margin-right: 10px;
+        }
+
+        .module-list {
+            list-style: none;
+        }
+
+        .module-item {
+            margin-bottom: 15px;
+        }
+
+        .module-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .module-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: #f8f9fa;
+        }
+
+        .module-link.available {
+            border-left: 4px solid #27ae60;
+        }
+
+        .module-link.coming-soon {
+            border-left: 4px solid #f39c12;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .module-link.coming-soon:hover {
+            transform: none;
+        }
+
+        .module-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .module-content {
+            flex: 1;
+        }
+
+        .module-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .module-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-coming-soon {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 30px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .module-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>SCORMS Learning Modules</h1>
+            <p>Interactive Educational Content - Navigation Hub</p>
+        </header>
+
+        <main class="modules-grid">
+            <section class="module-section">
+                <h2>Module 1 - Foundation Concepts</h2>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <a href="Module 1 - Correlation vs Causation/index.html" class="module-link available">
+                            <span class="module-icon">📊</span>
+                            <div class="module-content">
+                                <div class="module-title">Correlation vs Causation</div>
+                                <div class="module-description">Understanding the difference between correlation and causation in data analysis</div>
+                            </div>
+                            <span class="status-badge status-available">Available</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="Module 1 - Development Finance Data Points/index.html" class="module-link available">
+                            <span class="module-icon">💰</span>
+                            <div class="module-content">
+                                <div class="module-title">Development Finance Data Points</div>
+                                <div class="module-description">Key data points in development finance and their applications</div>
+                            </div>
+                            <span class="status-badge status-available">Available</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="Module 1 - Identifying and Mitigating Bias in Data/index.html" class="module-link available">
+                            <span class="module-icon">🎯</span>
+                            <div class="module-content">
+                                <div class="module-title">Identifying and Mitigating Bias in Data</div>
+                                <div class="module-description">Recognizing and addressing various types of bias in data collection and analysis</div>
+                            </div>
+                            <span class="status-badge status-available">Available</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="module-section">
+                <h2>Module 2 - Data Journalism & Media</h2>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <a href="Module 2 - Data Journalism Case Analysis/index.html" class="module-link available">
+                            <span class="module-icon">📰</span>
+                            <div class="module-content">
+                                <div class="module-title">Data Journalism Case Analysis</div>
+                                <div class="module-description">Analyzing real-world case studies in data journalism</div>
+                            </div>
+                            <span class="status-badge status-available">Available</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="Module 2 - Media Integration/index.html" class="module-link available">
+                            <span class="module-icon">🎬</span>
+                            <div class="module-content">
+                                <div class="module-title">Media Integration</div>
+                                <div class="module-description">Integrating multimedia elements in data storytelling</div>
+                            </div>
+                            <span class="status-badge status-available">Available</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link coming-soon" onclick="alert('This module is coming soon!'); return false;">
+                            <span class="module-icon">📝</span>
+                            <div class="module-content">
+                                <div class="module-title">Data Journalism Lab</div>
+                                <div class="module-description">Hands-on practice with data journalism techniques</div>
+                            </div>
+                            <span class="status-badge status-coming-soon">Coming Soon</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link coming-soon" onclick="alert('This module is coming soon!'); return false;">
+                            <span class="module-icon">🎨</span>
+                            <div class="module-content">
+                                <div class="module-title">Storyboarding Template</div>
+                                <div class="module-description">Creating effective visual narratives for data stories</div>
+                            </div>
+                            <span class="status-badge status-coming-soon">Coming Soon</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="module-section">
+                <h2>Module 3 - Advanced Applications</h2>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <a href="#" class="module-link coming-soon" onclick="alert('This module is coming soon!'); return false;">
+                            <span class="module-icon">🔬</span>
+                            <div class="module-content">
+                                <div class="module-title">Data Lab</div>
+                                <div class="module-description">Advanced data analysis and experimentation techniques</div>
+                            </div>
+                            <span class="status-badge status-coming-soon">Coming Soon</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="module-section">
+                <h2>Module 4 - Comparative Studies</h2>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <a href="Module 4 - Comparative Analysis/development_finance_comparison.html" class="module-link available">
+                            <span class="module-icon">⚖️</span>
+                            <div class="module-content">
+                                <div class="module-title">Comparative Analysis</div>
+                                <div class="module-description">Comparative analysis of development finance data</div>
+                            </div>
+                            <span class="status-badge status-available">Available</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 SCORMS Learning Modules. Educational content for data literacy and journalism training.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add some interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click tracking for available modules
+            const availableLinks = document.querySelectorAll('.module-link.available');
+            availableLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    console.log('Module accessed:', this.querySelector('.module-title').textContent);
+                });
+            });
+
+            // Add smooth scrolling for better UX
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

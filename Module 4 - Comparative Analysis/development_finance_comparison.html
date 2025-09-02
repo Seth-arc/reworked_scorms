@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Finance Models Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafbfc;
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e8ecef;
+            transition: all 0.3s ease;
+        }
+
+        .header:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d8659;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 36px;
+            color: #1a202c;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #4a5568;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .description {
+            color: #718096;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .model-section {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e8ecef;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .model-section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            border-color: #d0d7de;
+        }
+
+        .model-header {
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .china .model-header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+
+        .western .model-header {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+
+        .region-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .model-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .model-description {
+            font-size: 15px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .content-section {
+            padding: 40px;
+        }
+
+        .approach-title {
+            font-size: 22px;
+            color: #1a202c;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .approach-text {
+            color: #4a5568;
+            margin-bottom: 32px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .feature {
+            padding: 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .feature:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+        }
+
+        .feature-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        .case-studies {
+            margin-top: 32px;
+        }
+
+        .case-study {
+            margin-bottom: 16px;
+            padding: 24px;
+            border-left: 3px solid #2d8659;
+            background: #f8fafc;
+            border-radius: 0 12px 12px 0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .case-study:hover {
+            background: #f1f5f9;
+            transform: translateX(4px);
+            border-left-color: #38a169;
+        }
+
+        .case-title {
+            font-weight: 600;
+            color: #2d8659;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .case-text {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .interactive-hint {
+            text-align: center;
+            margin-top: 50px;
+            color: #a0aec0;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-title {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 20px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .content-section {
+                padding: 30px 20px;
+            }
+
+            body > img[src="assets/ca_cvw.svg"] {
+                max-width: 95%;
+                margin: 20px auto;
+                padding: 0 10px;
+                box-sizing: border-box;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            animation: modalFadeIn 0.2s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { 
+                opacity: 0;
+                backdrop-filter: blur(0px);
+            }
+            to { 
+                opacity: 1;
+                backdrop-filter: blur(4px);
+            }
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid #e8ecef;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #a0aec0;
+            transition: color 0.2s ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: #4a5568;
+        }
+
+        .modal h2 {
+            color: #1a202c;
+            margin-bottom: 24px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .modal h3 {
+            color: #2d3748;
+            margin: 20px 0 12px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .modal ul {
+            margin: 16px 0;
+            padding-left: 24px;
+            color: #4a5568;
+        }
+
+        .modal li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .china-modal h2 {
+            color: #dc2626;
+        }
+
+        .western-modal h2 {
+            color: #1e40af;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 16px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <img src="assets/ca_cvw.svg" alt="AidData Comparative Analysis" style="max-width: 100%; height: auto; display: block; margin: 0 auto; object-fit: contain;">
+    
+    <div class="container">
+
+        <div class="comparison-grid">
+            <div class="model-section china" onclick="showModal('china')">
+                <div class="model-header">
+                    <div class="region-label">Chinese Model</div>
+                    <div class="model-title">Bilateral and Infrastructure-Centric</div>
+                    <div class="model-description">Flexible approach to norms with rapid implementation focus</div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="approach-title">Demand-Driven Approach</h3>
+                    <p class="approach-text">
+                        China adopts a demand-driven model, where development and investment projects are based primarily on the needs and requests of the recipient countries. This approach emphasizes flexibility and responsiveness to the specific development priorities of partner nations.
+                    </p>
+                    
+                    <div class="features">
+                        <div class="feature" onclick="showFeature('bilateral')">
+                            <span class="feature-text">Bilateral Agreements</span>
+                        </div>
+                        <div class="feature" onclick="showFeature('noninterference')">
+                            <span class="feature-text">Non-Interference Policy</span>
+                        </div>
+                    </div>
+
+                    <div class="case-studies">
+                        <div class="case-study" onclick="showCase('rapid')">
+                            <div class="case-title">Rapid Implementation</div>
+                            <div class="case-text">
+                                The Addis Ababa-Djibouti Railway in Ethiopia demonstrates rapid project delivery and implementation efficiency.
+                            </div>
+                        </div>
+                        
+                        <div class="case-study" onclick="showCase('debt')">
+                            <div class="case-title">Debt Sustainability Considerations</div>
+                            <div class="case-text">
+                                The Port City Colombo project illustrates important discussions around long-term financial sustainability.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-section western" onclick="showModal('western')">
+                <div class="model-header">
+                    <div class="region-label">Western Model</div>
+                    <div class="model-title">Standards-Focused Governance</div>
+                    <div class="model-description">Emphasizing sustainability through bilateral and multilateral cooperation</div>
+                </div>
+                
+                <div class="content-section">
+                    <h3 class="approach-title">Conditional Framework</h3>
+                    <p class="approach-text">
+                        Western models, particularly those from institutions like the World Bank and IMF, often incorporate stringent conditions related to governance, human rights, and economic reforms. The focus centers on promoting liberal market economies and democratic governance structures.
+                    </p>
+                    
+                    <div class="features">
+                        <div class="feature" onclick="showFeature('multilateral')">
+                            <span class="feature-text">Multilateral Partnerships</span>
+                        </div>
+                        <div class="feature" onclick="showFeature('democratic')">
+                            <span class="feature-text">Democratic Governance</span>
+                        </div>
+                    </div>
+
+                    <div class="case-studies">
+                        <div class="case-study" onclick="showCase('sustainable')">
+                            <div class="case-title">Sustainable Development Focus</div>
+                            <div class="case-text">
+                                The Nordic Model emphasizes comprehensive social welfare, education, and environmental sustainability.
+                            </div>
+                        </div>
+                        
+                        <div class="case-study" onclick="showCase('conditionality')">
+                            <div class="case-title">Governance Conditionality</div>
+                            <div class="case-text">
+                                Ghana's MCC compact demonstrates conditional aid tied to specific governance and reform criteria.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-hint">
+            Click any section to explore further.
+        </div>
+    </div>
+
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        function showModal(type) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            
+            let content = '';
+            
+            if (type === 'china') {
+                content = `
+                    <div class="china-modal">
+                        <h2>Chinese Development Finance Model</h2>
+                        <h3>Core Characteristics</h3>
+                        <ul>
+                            <li>Infrastructure-centric development approach</li>
+                            <li>Flexible institutional frameworks and rapid implementation</li>
+                            <li>Direct bilateral engagement with partner nations</li>
+                            <li>Non-interference in domestic governance affairs</li>
+                            <li>Responsive, demand-driven project selection</li>
+                        </ul>
+                        <h3>Strategic Philosophy</h3>
+                        <p>Emphasizes pragmatic development solutions that respond directly to expressed partner country needs, prioritizing tangible infrastructure outcomes without imposing governance or institutional conditions on recipient nations.</p>
+                    </div>
+                `;
+            } else if (type === 'western') {
+                content = `
+                    <div class="western-modal">
+                        <h2>Western Development Finance Model</h2>
+                        <h3>Core Characteristics</h3>
+                        <ul>
+                            <li>Standards-based governance and institutional requirements</li>
+                            <li>Long-term sustainability and environmental considerations</li>
+                            <li>Multi-stakeholder engagement and partnerships</li>
+                            <li>Democratic values and human rights integration</li>
+                            <li>Conditional aid delivery frameworks</li>
+                        </ul>
+                        <h3>Strategic Philosophy</h3>
+                        <p>Promotes comprehensive development through liberal market economies and democratic governance structures, emphasizing institutional capacity building and long-term systemic reform as prerequisites for sustainable development outcomes.</p>
+                    </div>
+                `;
+            }
+            
+            modalBody.innerHTML = content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showFeature(feature) {
+            event.stopPropagation();
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            
+            let content = '';
+            
+            switch(feature) {
+                case 'bilateral':
+                    content = `
+                        <h2>Bilateral Agreements</h2>
+                        <img src="assets/Bilateral_Agreements_Dina-Boluarte-and-Xi-Jinping.jpg" alt="Bilateral Agreements - Dina Boluarte and Xi Jinping" class="modal-image">
+                        <p>China primarily operates through direct, government-to-government agreements that streamline decision-making processes and accelerate project implementation timelines. This approach facilitates rapid consensus-building and reduces institutional complexity in project delivery.</p>
+                    `;
+                    break;
+                case 'noninterference':
+                    content = `
+                        <h2>Non-Interference Policy</h2>
+                        <img src="assets/Non Intereference_focac-beijing-what-is.jpg" alt="Non-Interference Policy - FOCAC Beijing" class="modal-image">
+                        <p>China maintains a strict principle of non-interference in the domestic affairs of partner countries, focusing exclusively on development outcomes rather than governance or political reform requirements. This approach respects national sovereignty while prioritizing practical development results.</p>
+                    `;
+                    break;
+                case 'multilateral':
+                    content = `
+                        <h2>Multilateral Partnerships</h2>
+                        <img src="assets/multilateral organizations_IMF Sitting 2015.jpg" alt="Multilateral Organizations - IMF Meeting 2015" class="modal-image">
+                        <p>Western development models typically engage multiple stakeholders including international organizations, civil society groups, and regional institutions. This approach ensures broader consultation and coordination but may introduce complexity in implementation timelines.</p>
+                    `;
+                    break;
+                case 'democratic':
+                    content = `
+                        <h2>Democratic Governance</h2>
+                        <img src="assets/Democratic Governance_Indians Elections.jpg" alt="Democratic Governance - Indian Elections" class="modal-image">
+                        <p>Western development finance often incorporates requirements for democratic institutional development, human rights protection, and governance reform as integral components of the development process, viewing these as essential foundations for sustainable progress.</p>
+                    `;
+                    break;
+            }
+            
+            modalBody.innerHTML = content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showCase(caseType) {
+            event.stopPropagation();
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            
+            let content = '';
+            
+            switch(caseType) {
+                case 'rapid':
+                    content = `
+                        <h2>Rapid Implementation Framework</h2>
+                        <img src="assets/rapid implementation.png" alt="Rapid Implementation" class="modal-image">
+                        <h3>Case Study: Addis Ababa-Djibouti Railway</h3>
+                        <p>This transformative infrastructure project demonstrates China's capacity for rapid project delivery, completing a major regional connectivity initiative within a compressed timeframe. The project showcases the efficiency of streamlined decision-making processes while highlighting the importance of balancing speed with long-term financial sustainability considerations for recipient nations.</p>
+                    `;
+                    break;
+                case 'debt':
+                    content = `
+                        <h2>Debt Sustainability Considerations</h2>
+                        <img src="assets/debt sustainability concerns.png" alt="Debt Sustainability Concerns" class="modal-image">
+                        <h3>Case Study: Port City Colombo</h3>
+                        <p>The Port City Colombo development has emerged as a significant case study for examining the financial implications and debt sustainability aspects of large-scale infrastructure investments. This project illustrates the complex considerations surrounding development finance models and their long-term economic impact on host nations.</p>
+                    `;
+                    break;
+                case 'sustainable':
+                    content = `
+                        <h2>Sustainable Development Integration</h2>
+                        <img src="assets/sustainable devleopment focus.png" alt="Sustainable Development Focus" class="modal-image">
+                        <h3>Case Study: Nordic Development Model</h3>
+                        <p>The Nordic approach represents a comprehensive framework emphasizing substantial investments in social infrastructure, educational systems, and environmental sustainability. This model illustrates the Western commitment to holistic, inclusive development strategies that prioritize long-term social and environmental outcomes alongside economic growth.</p>
+                    `;
+                    break;
+                case 'conditionality':
+                    content = `
+                        <h2>Governance Conditionality Framework</h2>
+                        <img src="assets/criticism of conditionality.png" alt="Criticism of Conditionality" class="modal-image">
+                        <h3>Case Study: Ghana's MCC Compact</h3>
+                        <p>Ghana's power sector reform compact with the Millennium Challenge Corporation required adherence to specific governance criteria and institutional benchmarks. This example demonstrates the Western approach of linking development assistance to governance improvements and democratic institutional strengthening as foundational elements of the development process.</p>
+                    `;
+                    break;
+            }
+            
+            modalBody.innerHTML = content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        window.addEventListener('load', function() {
+            const sections = document.querySelectorAll('.model-section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    section.style.transition = 'all 0.6s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>

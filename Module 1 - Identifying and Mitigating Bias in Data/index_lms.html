@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <title>Identifying and Mitigating Bias in Data</title>
+  <meta http-equiv="x-ua-compatible" content="IE=edge"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,shrink-to-fit=no,minimal-ui"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <style>
+    html, body { height: 100%; padding: 0; margin: 0 }
+    #app { height: 100%; width: 100%; }
+  </style>
+</head>
+<body style="background: #FFFFFF" class="cs-HTML theme-classic">
+  <div id="focus-sink" tabindex="-1"></div>
+  <div id="preso"></div>
+  
+  <script>
+    window.DS = {};
+    window.globals = {
+      DATA_PATH_BASE: '',
+      HAS_FRAME: true,
+      HAS_SLIDE: true,
+      lmsPresent: true,
+      tinCanPresent: false,
+      cmi5Present: false,
+      aoSupport: false,
+      scale: 'show all',
+      captureRc: false,
+      browserSize: 'optimal',
+      bgColor: '#FFFFFF',
+      features: '',
+      themeName: 'classic',
+      preloaderColor: '#FFFFFF',
+      suppressAnalytics: false,
+      productChannel: 'enterprise',
+      publishSource: 'storyline',
+      aid: '',
+      cid: '9add12ea-a0f1-491d-96d6-2e7210d94028',
+      playerVersion: '3.17.27621.0',
+      maxIosVideoElements: 10
+    };
+  </script>
+  
+  <!-- Load main presentation -->
+  <iframe src="index.html" width="100%" height="100%" frameborder="0" style="border: none;"></iframe>
+  
+  <!-- SCORM API Integration -->
+  <script src="lms/scormdriver.js"></script>
+</body>
+</html>
